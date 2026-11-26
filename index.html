@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f7f5ef">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-inline'; style-src 'self' 'unsafe-inline' blob:; img-src 'self' blob: data:; font-src 'self' blob:; connect-src 'self' ws://127.0.0.1:* ws://localhost:*; frame-src 'self' blob:; object-src 'none'; base-uri 'none'">
+  <title>Die Verwandlung · ZenkAI</title>
+  <link data-trunk rel="rust" data-wasm-opt="z">
+  <link data-trunk rel="css" href="styles.css">
+  <link data-trunk rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+  <a class="skip-link" href="#book">Skip to book</a>
+  <header class="toolbar">
+    <div class="toolbar-start">
+      <button id="contents-button" class="icon-button" aria-label="Table of contents" aria-haspopup="dialog" aria-controls="contents-dialog" title="Table of contents">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/></svg><span class="control-label">Contents</span>
+      </button>
+      <span class="brand">zenkai<span class="brand-dot">.</span></span>
+    </div>
+    <div class="book-identity"><span id="book-title">Die Verwandlung</span><span id="book-author">Franz Kafka</span></div>
+    <div class="toolbar-end">
+      <button id="type-button" class="type-button" aria-label="Reading appearance" aria-haspopup="dialog" aria-controls="type-dialog" title="Reading appearance"><span aria-hidden="true">Aa</span><span class="control-label">Appearance</span></button>
+      <button id="about-button" class="icon-button" aria-label="About this edition and sample help" aria-haspopup="dialog" aria-controls="about-dialog" title="About this edition">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 11v6M12 7v1"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="reader">
+    <div id="loading" role="status">Opening the book…</div>
+    <iframe id="book" title="Die Verwandlung, German text. Alt and Down Arrow opens the next sample explanation. Escape dismisses help." sandbox="allow-same-origin allow-scripts" referrerpolicy="no-referrer"></iframe>
+  </main>
+  <footer class="reading-status">
+    <button id="chapter-button" aria-haspopup="dialog" aria-controls="contents-dialog" title="Table of contents"><span id="chapter-label">Chapter I.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 10 4 4 4-4"/></svg></button>
+    <button id="help-button" aria-haspopup="dialog" aria-controls="about-dialog" title="About the 28 sample explanations in the opening paragraphs"><span id="help-status">Sample help · opening only</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 11v6M12 7v1"/></svg></button>
+    <div class="progress-track" aria-hidden="true"><div id="progress"></div></div>
+  </footer>
+  <div id="source-mark" aria-hidden="true"></div>
+  <aside id="meaning" role="tooltip" aria-live="polite" aria-atomic="true" hidden>
+    <div class="meaning-meta">In this passage <span>DE → EN</span></div>
+    <p id="meaning-source" lang="de"></p>
+    <p id="meaning-text"></p>
+  </aside>
+  <dialog id="contents-dialog" aria-labelledby="contents-title">
+    <div class="dialog-heading"><div><span class="eyebrow">FRANZ KAFKA</span><h1 id="contents-title">Die Verwandlung</h1></div><form method="dialog"><button class="close-button" aria-label="Close contents">×</button></form></div>
+    <p class="dialog-description">Contents</p>
+    <nav id="contents" aria-label="Book chapters"></nav>
+    <p class="edition-note">Original German text · Project Gutenberg</p>
+  </dialog>
+  <dialog id="type-dialog" aria-labelledby="type-title">
+    <div class="dialog-heading"><h1 id="type-title">Reading appearance</h1><form method="dialog"><button class="close-button" aria-label="Close reading appearance">×</button></form></div>
+    <div class="size-control"><span>Text size</span><div><button id="smaller" aria-label="Decrease text size">A−</button><output id="font-size" aria-live="polite" aria-label="Text size in pixels">22</output><button id="larger" aria-label="Increase text size">A+</button></div></div>
+    <p class="dialog-description">The edition’s formatting is preserved. Text reflows to fit the screen.</p>
+  </dialog>
+  <dialog id="about-dialog" aria-labelledby="about-title">
+    <div class="dialog-heading"><div><span class="eyebrow">ZENKAI</span><h1 id="about-title">About this edition</h1></div><form method="dialog"><button class="close-button" aria-label="Close edition information">×</button></form></div>
+    <p>This interface prototype includes the complete German EPUB of <em>Die Verwandlung</em> by Franz Kafka.</p>
+    <h2>Try contextual help</h2>
+    <p>Rest the pointer over <span lang="de">“unruhigen Träumen”</span>, <span lang="de">“Ungeziefer”</span>, or another supported expression in the opening paragraphs. On touch screens, tap the expression.</p>
+    <p>Use <kbd>Alt</kbd> + <kbd>↓</kbd> or <kbd>↑</kbd> inside the book to explore the sample explanations. Press <kbd>Escape</kbd> or move away to dismiss help.</p>
+    <p class="prototype-note">Help uses 28 hand-written English examples, not live translation. Other passages remain readable without explanations. No AI service is connected and no book text leaves this browser.</p>
+    <h2>About the edition</h2>
+    <p>Project Gutenberg, ebook 22367. Reflowable EPUB 3, without DRM. Public domain in the United States; local copyright laws may differ. The publication’s notices and license remain available in Contents.</p>
+    <a href="https://www.gutenberg.org/ebooks/22367" target="_blank" rel="noopener noreferrer">View the source edition <span aria-hidden="true">↗</span></a>
+  </dialog>
+  <noscript><p class="fatal">This Rust/WebAssembly reader requires JavaScript to load WebAssembly.</p></noscript>
+</body>
+</html>
